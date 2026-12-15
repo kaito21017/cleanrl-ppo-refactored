@@ -49,7 +49,7 @@ def main() -> None:
     result_dir.mkdir(parents=True, exist_ok=True)
     model_dir.mkdir(parents=True, exist_ok=True)
 
-    # 実行時の解決済み設定を保存（ルール1・5）
+    # 実行時の解決済み設定を保存
     resolved_cfg_path = save_resolved_config(config, result_dir / "resolved_config.yaml")
 
     envs = make_vector_env(config.env)
@@ -91,7 +91,7 @@ def main() -> None:
         device=device,
     )
 
-    # メトリクス履歴をJSONとCSV（プロット用生データ）の両方で保存（ルール5・7）
+    # メトリクス履歴をJSONとCSVの両方で保存
     records = [item.to_dict() for item in history]
     save_json(records, result_dir / "metrics_history.json")
     save_metrics_csv(records, result_dir / "metrics.csv")

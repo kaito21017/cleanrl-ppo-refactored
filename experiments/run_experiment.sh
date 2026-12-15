@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 学習 -> 評価 -> 学習曲線可視化を一括実行する再現実験パイプライン（Sandve+ ルール2）
+# 学習 -> 評価 -> 学習曲線プロットを一括実行するスクリプト
 set -euo pipefail
 
 CONFIG_PATH="${1:-configs/pendulum_default.yaml}"

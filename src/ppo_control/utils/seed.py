@@ -1,7 +1,7 @@
 """乱数シード固定ユーティリティモジュール.
 
 Python標準ライブラリ・NumPy・PyTorchの乱数生成器を一括固定し、
-強化学習実験の再現性（Sandve+ 2013 ルール6）を担保する。
+強化学習実験の再現性を担保する。
 """
 
 from __future__ import annotations

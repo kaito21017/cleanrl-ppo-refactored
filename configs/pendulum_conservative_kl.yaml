@@ -1,0 +1,38 @@
+# 比較実験用設定（KL早期終了・小さめのクリッピング係数）
+experiment_name: pendulum_conservative_kl
+seed: 42
+device: cpu
+deterministic_torch: true
+output_dir: results
+model_dir: models
+
+env:
+  env_id: Pendulum-v1
+  num_envs: 4
+  gamma: 0.99
+  clip_obs: 10.0
+  clip_reward: 10.0
+
+model:
+  hidden_dim: 64
+  num_hidden_layers: 2
+
+ppo:
+  total_timesteps: 40960
+  num_steps: 256
+  learning_rate: 0.0005
+  anneal_lr: true
+  gae_lambda: 0.95
+  num_minibatches: 16
+  update_epochs: 10
+  norm_adv: true
+  clip_coef: 0.15
+  clip_vloss: true
+  ent_coef: 0.001
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.02
+
+eval:
+  num_episodes: 10
+  deterministic: true

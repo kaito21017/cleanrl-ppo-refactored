@@ -1,0 +1,38 @@
+# 連続行動空間向け PPO 標準実験設定（Pendulum-v1）
+experiment_name: pendulum_default
+seed: 42
+device: cpu
+deterministic_torch: true
+output_dir: results
+model_dir: models
+
+env:
+  env_id: Pendulum-v1
+  num_envs: 4
+  gamma: 0.99
+  clip_obs: 10.0
+  clip_reward: 10.0
+
+model:
+  hidden_dim: 64
+  num_hidden_layers: 2
+
+ppo:
+  total_timesteps: 40960
+  num_steps: 256
+  learning_rate: 0.001
+  anneal_lr: true
+  gae_lambda: 0.95
+  num_minibatches: 16
+  update_epochs: 10
+  norm_adv: true
+  clip_coef: 0.2
+  clip_vloss: true
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: null
+
+eval:
+  num_episodes: 10
+  deterministic: true
